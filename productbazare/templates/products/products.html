@@ -1,0 +1,115 @@
+{% extends 'homeAddmin/home.html' %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block head %}
+  <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+       
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-in-out;
+        }
+        .category-card {
+            transition: transform 0.3s ease-in-out;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+{% endblock %} 
+
+{% block title %} Home pages for product {% endblock %}
+
+{% block body %}  
+ 
+
+    
+<div class="min-h-screen bg-gray-100">
+
+    <section class="bg-green-100 py-16 mt-4 rounded-lg mx-4 md:mx-auto max-w-7xl animate-fadeIn">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+                <p class="text-green-600 font-semibold mb-2">স্বাগতম.....</p>
+                <h1 class="text-4xl md:text-4xl font-bold text-gray-800 leading-tight mb-4">ইফার্মারস .কম <br><span class="text-green-600">ফুডিক্যর্ট</span></h1>
+                <p class="text-gray-600 text-lg mb-6 max-w-md mx-auto md:mx-0">বিশেষ স্বাদের জগতে স্বাগতম। খামার থেকে সরাসরি তাজা ফলমূল থেকে শুরু করে গুরমে খাবার পর্যন্ত, আমাদের নির্বাচিত প্রিমিয়াম উপাদান প্রতিটি খাবারকে উন্নত করে।</p>
+                <a href="{% url 'register' %}" class="inline-block bg-green-600 text-white font-semibold py-3 px-8 rounded-full hover:bg-green-700 transition duration-300">এখনই কেনাকাটা করুন →</a>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Woman holding produce" class="rounded-lg max-w-full h-auto ">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">আপনার পছন্দের বিভাগ নির্বাচন করুন</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Fresh vegetables" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800">খাবার</h3>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Kiwi fruit" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800">কিউই ফল</h3>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Tropical fruit" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800">খাবার</h3>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center category-card">
+                    <img src="https://via.placeholder.com/150x100/DDA0DD/FFFFFF?text=Root+Vegetables" alt="Root vegetables" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800">মূল শাকসবজি</h3>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center category-card">
+                    <img src="https://via.placeholder.com/150x100/ADD8E6/FFFFFF?text=Mixed+Salad" alt="Mixed salad ingredients" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800">মিশ্রিত সালাদ</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white my-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl  font-bold text-gray-800">জনপ্রিয় খাবারের আইটেম</h2>
+                <a href="{% url 'list_popoler_product' %}" class="text-green-700 text-lg underline">সব দেখুন</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-50 rounded-lg shadow-sm p-4 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Product Name" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">অর্গানিক আপেল</h3>
+                    <p class="text-green-600 font-bold text-xl mb-3">$4.99/পাউন্ড</p>
+                    <button class="bg-green-600 text-white py-2 px-4 rounded-full hover:bg-green-700 transition duration-300">কার্টে যোগ করুন</button>
+                </div>
+                <div class="bg-gray-50 rounded-lg shadow-sm p-4 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Product Name" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">তাজা স্ট্রবেরি</h3>
+                    <p class="text-green-600 font-bold text-xl mb-3">$6.50/পিন্ট</p>
+                    <button class="bg-green-600 text-white py-2 px-4 rounded-full hover:bg-green-700 transition duration-300">কার্টে যোগ করুন</button>
+                </div>
+                 <div class="bg-gray-50 rounded-lg shadow-sm p-4 text-center category-card">
+                    <img src="{% static 'images/homeadvatigeimages.png' %}" alt="Product Name" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">অ্যাভোকাডো</h3>
+                    <p class="text-green-600 font-bold text-xl mb-3">$2.75/প্রতি পিস</p>
+                    <button class="bg-green-600 text-white py-2 px-4 rounded-full hover:bg-green-700 transition duration-300">কার্টে যোগ করুন</button>
+                </div>
+                 <div class="bg-gray-50 rounded-lg shadow-sm p-4 text-center category-card">
+                    <img src="https://via.placeholder.com/200x150/FFDAB9/000000?text=Product+Image" alt="Product Name" class="mx-auto mb-4 rounded-lg">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-1">হোল হুইট ব্রেড</h3>
+                    <p class="text-green-600 font-bold text-xl mb-3">$3.20/লুফ</p>
+                    <button class="bg-green-600 text-white py-2 px-4 rounded-full hover:bg-green-700 transition duration-300">কার্টে যোগ করুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+
+{% endblock %}
+
+
+ 
