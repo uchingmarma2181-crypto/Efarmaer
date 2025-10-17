@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Efarmers{% endblock %}</title>
+    <title>{% block title %}Arad{% endblock %}</title>
     {% load static %}
     <!-- Font Awesome -->
     <link rel="stylesheet"
@@ -47,13 +47,16 @@
     <nav class="navbar bg-white shadow-md fixed w-full z-50 ">
       <div class="flex items-center justify-around px-4 p-4 gap-4 w-full">
 
-        <div id="logoText" class="text-green-500 text-xl font-bold"><a
-            href="{% url 'home' %}"><img class="h-12  w-12 rounded-full"
-              src="{% static 'images/logo.png' %}" alt></a></div>
-
+        <div id="logoText" class="text-green-500  text-xl font-bold">
+            
+            <img class="h-12  w-12 rounded-full"
+              src="{% static 'images/logo.png' %}" alt> <span class="text-green-500  text-xl font-bold">আরদ</span> 
+         </div>
+<form method="POST">
+    {% csrf_token %}
         <div class="flex-grow max-w-lg relative mx-12 md:block">
-          <input id="searchInput" type="text"
-            placeholder="প্রোডাক্ট, ক্রেতা অথবা এক্সচেঞ্জ খুঁজুন"
+          <input id="searchInput" name="findingproduct" type="text"
+            placeholder=" খুঁজুন"
             data-i18n="search"
             class="w-full pr-12 pl-4 py-2 rounded-lg bg-blue-100 text-green-500 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
           <button type="submit"
@@ -61,16 +64,16 @@
             <i class="fas fa-search text-xl"></i>
           </button>
         </div>
-
+</form>
+ 
         <div class="flex items-center gap-4">
 
-          <button id="mobile-menu-btn"
-            class="md:hidden flex items-center justify-center w-8 h-8 focus:outline-none">
+          <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-8 h-8 focus:outline-none">
             <i id="menuIcon" class="fas fa-bars text-green-500 text-2xl"></i>
           </button>
 
           <div id="menu-items"
-            class=" text-black sm:flex flex-col md:flex items-center gap-4 flex-col md:flex-row absolute md:static top-full left-0 w-full md:w-auto bg-white md:bg-transparent border-t md:border-none shadow md:shadow-none p-4 md:p-0 transition-all duration-300">
+            class="hidden text-black sm:flex flex-col md:flex items-center gap-4 flex-col md:flex-row absolute md:static top-full left-0 w-full md:w-auto bg-white md:bg-transparent border-t md:border-none shadow md:shadow-none p-4 md:p-0 transition-all duration-300">
             <div id="show-menu"
               class="flex   md:flex justify-around items-center gap-4">
               <div class="relative">
@@ -105,7 +108,7 @@
                     class="w-full px-3 py-1 rounded-md text-lg font-medium bgnav hover:bgnav text-green-700 font-bold">
                     বাংলা
                   </button>
-                  <a href="#"
+                  <a href="{% url 'logout' %}"
                     class="block text-center px-3 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
                   <a id="theme-toggle" href="#"
                     class="block text-center px-3 py-2 text-gray-700 hover:bg-gray-100 rounded">
@@ -136,7 +139,7 @@
     </main>
 
     <nav
-      class="navbar fixed bottom-0 left-0 right-0 bg-white p-3 flex justify-around text-green-500 items-center border-t border-gray-200 shadow-lg">
+      class="navbar fixed bottom-0 left-0 right-0 bg-white p-3 flex justify-around text-green-500 items-center border-t border-gray-200 shadow-lg ">
       <a href="{% url 'product' %}"
         class="relative flex flex-col items-center justify-center text-green-500 group focus:outline-none">
         <span
@@ -150,7 +153,7 @@
           data-i18n="home">হোম</span>
       </a>
 
-      <a href="{% url 'buyers' %}"
+      <a href="{% url 'category_products' %}"
         class="relative flex flex-col items-center justify-center text-green-500 group focus:outline-none">
         <span
           class="absolute bottom-0 w-12 h-12 rounded-full border-2 border-gray-300 bg-white opacity-0 
@@ -162,8 +165,21 @@
         <span class="text-sm mt-1 transition-colors duration-300"
           data-i18n="categories">ক্যাটাগরি</span>
       </a>
+     <a href=" "
+   class="relative flex flex-col items-center justify-center text-green-500 group focus:outline-none">
+  <span
+    class="absolute bottom-0 w-12 h-12 rounded-full border-2 border-gray-300 bg-white opacity-0 
+           transform scale-90 transition-all duration-500 ease-out
+           group-focus:opacity-100 group-focus:-translate-y-8">
+  </span>
+  <i class="fas fa-calculator text-xl relative transition-transform duration-500 
+             group-focus:-translate-y-4 group-focus:text-green-600"></i>
+  <span class="text-sm mt-1 transition-colors duration-300 group-focus:text-green-600">
+    ক্যালকুলেটর
+  </span>
+</a>
 
-      <a href="{% url 'list_popoler_product' %}"
+      <a href="{% url 'list_populer_product' %}"
         class="relative flex flex-col items-center justify-center text-green-500 group focus:outline-none">
         <span
           class="absolute bottom-0 w-12 h-12 rounded-full border-2 border-gray-300 bg-white opacity-0 
@@ -189,12 +205,11 @@
           data-i18n="profile">প্রোফাইল</span>
       </a>
     </nav>
-
-    <script>
-  // Language translations
+<script>
+   
   const translations = {
     en: { 
-      logoText:"Efarmers", 
+      logoText:"Arad", 
       searchInput:"Search for products, buyers, or exchanges", 
       home:"Home", 
       categories:"Categories", 
@@ -204,7 +219,7 @@
       search: "Search for products, buyers, or exchanges",
     },
     bn: { 
-      logoText:"ইফার্মারস", 
+      logoText:"আরদ", 
       searchInput:"প্রোডাক্ট, ক্রেতা অথবা এক্সচেঞ্জ খুঁজুন", 
       home:"হোম", 
       categories:"ক্যাটাগরি", 
@@ -282,9 +297,9 @@
       menuItems.classList.add('hidden');
     }
   });
-</script>
+ 
 
-    <script>
+   
   const toggleBtn = document.getElementById("theme-toggle");
   const icon = document.getElementById("theme-icon");
   const body = document.body;
@@ -308,9 +323,9 @@
       body.style.color = "#111827"; // text-gray-900
     }
   });
-</script>
+ 
 
-    <script>
+   
  const likeBtn = document.getElementById('likeBtn');
 const likeIcon = likeBtn.querySelector('i');
 
@@ -327,7 +342,6 @@ likeBtn.addEventListener('click', function(e) {
   }, 3000);
 });
 document.getElementById('notification-count').textContent = 5;
-
 </script>
 <script src="{% static 'js/mainjs.js' %}"></script>
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 

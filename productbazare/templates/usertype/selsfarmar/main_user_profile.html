@@ -40,30 +40,110 @@
 {% block body %}
 <div class="flex flex-col md:flex-row gap-6 md:gap-8 mt-20 md:p-8 py-32">
 
-  
-    <div class="w-full md:w-1/5 ">
-    <div class="togolcol rounded-lg shadow-md p-6 flex-shrink-0 md:sticky md:top-12 fade-in">
-      <div class="flex flex-col items-center  ">
-        <img src="{% static 'images/about.png' %}" 
-             alt="Farmer" 
+<!--   
+    <div class="w-full md:w-1/4  ">
+    <div class="togolcol   p-6 flex-shrink-0 md:sticky md:top-12 fade-in">
+        <div class="flex flex-col items-center gap-2">
+  {% if user_profile.profile_pic %}
+    <img src="{{ user_profile.profile_pic.url }}" 
+         alt="{{ user_profile.name }}" 
+         class="w-32 h-32 rounded-full border-4 border-green-500 object-cover shadow-lg">
+  {% else %}
+    <img src="{% static 'images/default_user.png' %}" 
+         alt="Default User" 
+         class="w-32 h-32 rounded-full border-4 border-green-500 object-cover shadow-lg">
+  {% endif %}
+
+  <h2 class="text-2xl font-bold mt-4 text-green-700" data-i18n="farmerName">
+    {{ user_profile.name }}
+  </h2>
+
+  <p class="text-gray-500" data-i18n="role">
+    {% if user_profile.user_type == "customer" %}
+      ক্রেতা
+    {% elif user_profile.user_type == "seller" %}
+      বিক্রেতা
+    {% elif user_profile.user_type == "delivery_person" %}
+      ডেলিভারি পার্সন
+    {% else %}
+      ব্যবহারকারী
+    {% endif %}
+  </p>
+
+  <p class="text-gray-600" data-i18n="location">
+    ঠিকানা: <span>{{ user_profile.address }}</span>
+  </p>
+
+  <p class="text-gray-600" data-i18n="contact">
+    যোগাযোগ: <span>{{ user_profile.contact }}</span>
+  </p>
+
+  <p class="text-gray-400 text-sm mt-1">
+    যোগদান করেছেন: {{ user_profile.created_at|date:"F j, Y" }}
+  </p>
+</div>
+     <div class="flex items-center justify-center text-green-700 border-gray-200 rounded-full shadow-lg h-20 w-20 mt-4">
+  <a href="#" class="flex items-center justify-center w-full h-full">
+    <i class="fa-solid fa-list-check text-2xl"></i>
+  </a>
+</div>
+
+    </div>
+  </div> -->
+<div class="w-full md:w-1/4">
+  <div class="togolcol p-6 flex-shrink-0 md:sticky md:top-12 fade-in">
+    
+    <!-- Profile Info -->
+    <div class="flex flex-col items-center gap-2">
+      {% if user_profile.profile_pic %}
+        <img src="{{ user_profile.profile_pic.url }}" 
+             alt="{{ user_profile.name }}" 
              class="w-32 h-32 rounded-full border-4 border-green-500 object-cover shadow-lg">
-        <h2 class="text-2xl font-bold mt-4 text-green-700" data-i18n="farmerName">ফার্মার জন</h2>
-        <p class="text-gray-500" data-i18n="role">ফসল ব্যবস্থাপক</p>
-        <p class="text-gray-600" data-i18n="location">বাড়ি কোথায়, ঢাকা</p>
-        <p class="text-gray-600" data-i18n="contact">যোগাযোগ: 0123456789</p>
-      </div>
-      <div class="flex justify-center mt-4">
-        <i class="fas fa-gear text-green-500 text-xl"></i>
+      {% else %}
+        <img src="{% static 'images/defult.jpg' %}" 
+             alt="Default User" 
+             class="w-32 h-32 rounded-full border-4 border-green-500 object-cover shadow-lg">
+      {% endif %}
+
+      <h2 class="text-2xl font-bold mt-4 text-green-700">{{ user_profile.name }}</h2>
+
+      <p class="text-gray-500">
+        {% if user_profile.user_type == "customer" %}
+          ক্রেতা
+        {% elif user_profile.user_type == "seller" %}
+          বিক্রেতা
+        {% elif user_profile.user_type == "delivery_person" %}
+          ডেলিভারি পার্সন
+        {% else %}
+          ব্যবহারকারী
+        {% endif %}
+      </p>
+
+      <p class="text-gray-600">ঠিকানা: <span>{{ user_profile.address }}</span></p>
+      <p class="text-gray-600">যোগাযোগ: <span>{{ user_profile.contact }}</span></p>
+      <p class="text-gray-400 text-sm mt-1">যোগদান করেছেন: {{ user_profile.created_at|date:"F j, Y" }}</p>
+    </div>
+
+    <!-- Centered Icon -->
+    <div class="flex justify-center mt-6">
+      <div class="flex items-center justify-center text-green-700 border border-gray-200 rounded-full shadow-lg h-20 w-20">
+        <a href="#" class="flex items-center justify-center w-full h-full">
+          <i class="fa-solid fa-list-check text-2xl"></i>
+        </a>
       </div>
     </div>
+
   </div>
+</div>
+
+
 
      
        <!-- Main content -->
        <div class="w-full md:w-2/3 space-y-8">
      
          <!-- Counters -->
-         <div class="flex justify-between togolcol rounded-lg shadow-md p-6 fade-in">
+         <div class="flex justify-around togolcol rounded-lg shadow-md p-6 fade-in">
            <div class="text-center">
              <p class="text-2xl font-bold counter" data-target="120">0</p>
              <p class="text-sm text-gray-500" data-i18n="fields">ক্ষেত্র</p>
@@ -81,29 +161,36 @@
 
 <div class="flex flex-col sm:flex-row justify-between gap-4 rounded-lg shadow-md p-6">
   <!-- Add Product -->
-  <div class="text-center flex-1">
-     <img src="{% static 'images/logo.png' %}" alt="">
-   <a href="{% url 'product_entry' %}"> <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
-    
-      নতুন পণ্য যুক্ত করুন
-    </button></a>
-  </div>
-
-  
-  <div class="text-center flex-1">
- <img src="{% static 'images/logo.png' %}" alt="">
-    <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
+    <div class="text-center flex-1">
+    <div class="flex flex-col items-center"><img class="w-20 h-20 " src="{% static 'images/logo.png' %}" alt=""></div>
+    <div> <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
     
       পণ্য তালিকা
     </button>
   </div>
+  </div>
+  <div class="text-center flex-1">
+    <div class="flex flex-col items-center"><img class="w-20 h-20 " src="{% static 'images/logo.png' %}" alt=""></div>
+   <div>
+    <a href="{% url 'product_entry' %}"> <button class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
+    
+      নতুন পণ্য যুক্ত করুন
+    </button></a>
+    </div>
+  </div>
+
+  
+ 
 
  
   <div class="text-center flex-1">
- <img src="{% static 'images/logo.png' %}" alt="">
-   <a href=""> <button class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
+    <div class="flex flex-col items-center"><img class="w-20 h-20 " src="{% static 'images/logo.png' %}" alt=""></div>
+ <div>
+ <a href=""> <button class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition flex items-center justify-center gap-2">
       পণ্য মুছুন
     </button></a>
+ </div>
+  
   </div>
 </div>
 

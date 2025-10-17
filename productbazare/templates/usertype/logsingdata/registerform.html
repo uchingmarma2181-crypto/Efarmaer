@@ -29,20 +29,40 @@
 
 {% block title %} ই-কমার্স রেজিস্ট্রেশন (আপডেট) {% endblock %}
 {% block body %}
-<div class="bg-gray-100 flex items-center    justify-center min-h-screen p-4 font-sans py-32  ">
+<div class="bg-gray-100 flex items-center    justify-center min-h-screen p-4 font-sans py-32 sm:py-52 my-24  ">
 
     <div class="w-full max-w-xl bg-white shadow-2xl rounded-xl overflow-hidden animate-slide-in">
         <div class="p-8 md:p-10">
 
             <h2 class="text-3xl font-extrabold text-gray-900 mb-2 text-center">
-                আপনার অ্যাকাউন্ট তৈরি করুন 🛍️
+                  অ্যাকাউন্ট তৈরি করুন 🛍️
             </h2>
             <p class="text-center text-gray-500 mb-8">
                 সবচেয়ে দ্রুত ডেলিভারির জন্য আপনার সম্পূর্ণ তথ্য দিন।
             </p>
+            {% if messages %}
+    {% for message in messages %}
+        <div id="messagesettime" 
+             class="mb-4 p-4 rounded-lg 
+             {% if message.tags == 'success' %}bg-green-100 text-green-800
+             {% elif message.tags == 'error' %}bg-red-100 text-red-800
+             {% else %}bg-blue-100 text-blue-800{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
 
             <form action="#" method="POST"  id="registerForm" enctype="multipart/form-data" class="space-y-6">
-                {% csrf_token%}
+                {% csrf_token %}
+               <div>
+                    <select name="user_type" id="user_type" class="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 transition duration-300 input-focus-glow" required>
+                        <option disabled selected value="">ব্যবহারকারীর ধরন নির্বাচন করুন</option>
+                        <option value="customer">ক্রেতা</option>
+                        <option value="seller">বিক্রেতা</option>
+                        <option value="delivery_person">ডেলিভারি পার্সন</option>
+                    </select>
+                </div>
+
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-700 mb-1">সম্পূর্ণ নাম</label>
                     <input type="text" id="name" name="name" required
@@ -114,9 +134,20 @@
     </div>
 
 </div>
-<script>
-    // Toggle password visibility function
-    function toggleVisibility(toggleBtnId, inputId) {
+ 
+ <script>
+    // Wait 3 seconds, then hide the message div
+    setTimeout(function() {
+        const msg = document.getElementById("messagesettime");
+        if (msg) {
+            msg.style.transition = "opacity 0.5s ease";
+            msg.style.opacity = "0";
+            setTimeout(() => msg.remove(), 500); // remove from DOM after fade
+        }
+    }, 3000);
+
+// //   register password validetion erro show  start    // ///////////////////
+ function toggleVisibility(toggleBtnId, inputId) {
         const toggleBtn = document.getElementById(toggleBtnId);
         const input = document.getElementById(inputId);
 
@@ -130,7 +161,7 @@
     toggleVisibility('togglePassword', 'password');
     toggleVisibility('toggleConfirmPassword', 'confirm-password');
 
-    // Real-time password match validation
+    
     const password = document.getElementById('password');
     const confirmPassword = document.getElementById('confirm-password');
     const passwordError = document.getElementById('passwordError');
@@ -145,5 +176,8 @@
 
     password.addEventListener('input', checkPasswordMatch);
     confirmPassword.addEventListener('input', checkPasswordMatch);
+
 </script>
+
+<script src="{% static 'js/mainjs.js' %}"></script>
 {% endblock %}
